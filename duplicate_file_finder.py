@@ -11,3 +11,14 @@ for item in folder.rglob("*"):
         with open(item, "rb") as f:
             digested_item = hashlib.file_digest(f, "sha256")
             hashes[str(item)] = digested_item.hexdigest()
+
+hashes_dict = {}
+for key, value in hashes.items():
+    if value not in hashes_dict:
+        hashes_dict[value] = [key]    
+    else:
+        hashes_dict[value].append(key)
+        
+for key, value in hashes_dict.items():
+    if len(value) > 1:
+        duplicated_hashes[key] = value
