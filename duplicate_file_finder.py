@@ -22,3 +22,7 @@ for key, value in hashes.items():
 for key, value in hashes_dict.items():
     if len(value) > 1:
         duplicated_hashes[key] = value
+    
+for item in duplicated_hashes.values():
+    for element in item:
+        print(Path(element).name)
