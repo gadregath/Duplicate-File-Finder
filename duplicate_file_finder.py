@@ -1,7 +1,12 @@
 from pathlib import Path
 import hashlib
+import sys
 
 folder = Path(input("Directory path: "))
+
+if not folder.is_dir():
+    print("Invalid path")
+    sys.exit(1)
 
 hashes = {}
 duplicated_hashes = {}
